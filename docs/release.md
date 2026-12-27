@@ -13,9 +13,9 @@ The AI-assisted implementation drafted the first corpus and evaluation questions
 - [x] Check repository content for credentials, local databases and private source files.
 - [x] Verify safe string rendering, origin checks, local host checks, rights rejection and invalid passage links.
 - [x] Verify the source inspection, comparison, abstention and mobile layout in a real browser.
-- [ ] Verify the Docker build and GitHub Actions on the published repository.
-- [ ] Deploy only the generated synthetic demo to GitHub Pages over HTTPS.
-- [ ] Run external smoke checks and attach the public commit, CI run and demo URLs.
+- [x] Verify the Docker build and GitHub Actions on the published repository.
+- [x] Deploy only the generated synthetic demo to GitHub Pages over HTTPS.
+- [x] Run external smoke checks and attach the public commit, CI run and demo URLs.
 
 The code includes local HTTP and container entry points. The release should expose only the synthetic demo. Keep source documents, contact email, credentials and databases outside the build context and repository.
 
@@ -27,3 +27,12 @@ The public repository runs standard Ubuntu GitHub-hosted jobs for Python 3.11 an
 GitHub Pages serves a generated artifact containing the HTML, styles, interface, demo adapter, and original synthetic data. The app searches the exported FTS5 postings in the browser. Its normalization and ranking can differ from the local SQLite workspace on new queries. The published bundle contains no local database, PubMed integration, model service, ingestion routes, or source-file uploads.
 
 A manual run of **Verify and publish demo** with **publish** enabled verifies the same commit before deploying. The deployment job depends on the Python, Docker, image scan and static demo checks. The workflow requires GitHub Actions as the repository's Pages publishing source.
+
+
+## First public deployment
+
+- [Live synthetic demo](https://ploidi.github.io/medscholar-ai/)
+- [Deployed commit](https://github.com/ploidi/medscholar-ai/commit/6ea76d1)
+- [Deployment workflow with Python, Docker, Trivy and artifact checks](https://github.com/ploidi/medscholar-ai/actions/runs/52116963625)
+
+Gitleaks found no secrets in the Git history or generated demo files. Trivy reported zero fixable high or critical advisories for the final Debian runtime image. Chrome verified the published HTTPS site, including search, comparison, abstention, citation reloads, invalid links, mobile layout and requests scoped to the static demo.

@@ -44,10 +44,14 @@ jobs:
       - run: docker build --pull --tag medscholar-ai .
       - name: Test the isolated Docker workspace
         run: |
-          docker run -d --rm --name medscholar --read-only --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+          docker run -d --name medscholar --read-only --tmpfs /tmp:rw,noexec,nosuid,size=32m \
             --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8000:8000 medscholar-ai
-          curl --silent --show-error --fail --retry 8 --retry-connrefused http://127.0.0.1:8000/api/health
+          curl --silent --show-error --fail --retry 12 --retry-delay 1 --retry-all-errors \
+            --max-time 3 http://127.0.0.1:8000/api/health
           python scripts/check_container.py
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs medscholar
       - name: Scan the image for secrets and fixable high or critical advisories
         run: |
           curl --fail --silent --show-error --location --retry 2 \

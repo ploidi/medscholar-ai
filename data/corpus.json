@@ -1,0 +1,21 @@
+[
+  {"id":"atlas","title":"Atlas · Barcode scanning cadence","sections":[
+    ["Methods","The Atlas bench simulation compared barcode scanning at 15-minute and 60-minute intervals. It used 240 fabricated inventory events and a fixed duplicate-injection schedule."],
+    ["Results","The 15-minute scanning interval flagged 18 duplicate barcodes, while the 60-minute interval flagged 11."],
+    ["Limitations","The Atlas simulation excluded unreadable labels and used a single synthetic inventory workload."]]},
+  {"id":"beacon","title":"Beacon · Dispatch batching","sections":[
+    ["Methods","The Beacon dispatch simulation batched synthetic inventory events in 15-minute and 60-minute windows."],
+    ["Results","The 15-minute batching window reduced the virtual dispatch backlog from 42 to 16 items. The simulation tracked queue length rather than duplicate barcode detection."]]},
+  {"id":"cedar","title":"Cedar · Archive restoration","sections":[
+    ["Methods","The Cedar exercise compared hourly snapshots and nightly backups for a fictional archive."],
+    ["Results","Hourly snapshots restored 96 of 100 simulated archive records after the scripted interruption. Nightly backups restored 72 records."]]},
+  {"id":"delta","title":"Delta · Double annotation","sections":[
+    ["Methods","Two fictional reviewers annotated 80 synthetic inventory descriptions before adjudication."],
+    ["Results","Double annotation achieved 86% agreement on the scripted ambiguity labels before adjudication."]]},
+  {"id":"ember","title":"Ember · Missing timestamps","sections":[
+    ["Methods","The Ember exercise masked timestamps in fabricated sensor logs and compared two filtering rules."],
+    ["Results","The strict filter excluded 24 records with missing timestamps; the permissive filter retained them in an unknown-time group."]]},
+  {"id":"fjord","title":"Fjord · Export compression","sections":[
+    ["Methods","Fjord exported the same synthetic transaction table as plain CSV and compressed CSV."],
+    ["Results","Compression reduced the export size from 12 MB to 3 MB in the scripted workload."]]}
+]

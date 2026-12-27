@@ -1,0 +1,180 @@
+{
+  "mode": "lexical",
+  "answer_mode": "extractive",
+  "counts": {
+    "answerable": 7,
+    "unanswerable": 3,
+    "citations": 13
+  },
+  "metrics": {
+    "hit_at_3": 1.0,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 0.9285714285714286,
+    "false_answer_rate": 0.0,
+    "citation_integrity": 1.0,
+    "gold_citation_precision": 0.5384615384615384,
+    "answer_gold_coverage": 1.0
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "answerable": true,
+      "retrieved": [
+        "demo:atlas:2",
+        "demo:atlas:1",
+        "demo:beacon:2"
+      ],
+      "cited": [
+        "demo:atlas:2",
+        "demo:atlas:1",
+        "demo:beacon:2"
+      ],
+      "gold_rank": 1,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 3,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q02",
+      "answerable": true,
+      "retrieved": [
+        "demo:atlas:3"
+      ],
+      "cited": [
+        "demo:atlas:3"
+      ],
+      "gold_rank": 1,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 1,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q03",
+      "answerable": true,
+      "retrieved": [
+        "demo:beacon:2"
+      ],
+      "cited": [
+        "demo:beacon:2"
+      ],
+      "gold_rank": 1,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 1,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q04",
+      "answerable": true,
+      "retrieved": [
+        "demo:cedar:2",
+        "demo:cedar:1"
+      ],
+      "cited": [
+        "demo:cedar:2",
+        "demo:cedar:1"
+      ],
+      "gold_rank": 1,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 2,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q05",
+      "answerable": true,
+      "retrieved": [
+        "demo:delta:2",
+        "demo:delta:1"
+      ],
+      "cited": [
+        "demo:delta:2",
+        "demo:delta:1"
+      ],
+      "gold_rank": 1,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 2,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q06",
+      "answerable": true,
+      "retrieved": [
+        "demo:ember:2",
+        "demo:ember:1"
+      ],
+      "cited": [
+        "demo:ember:2",
+        "demo:ember:1"
+      ],
+      "gold_rank": 1,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 2,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q07",
+      "answerable": true,
+      "retrieved": [
+        "demo:fjord:1",
+        "demo:fjord:2"
+      ],
+      "cited": [
+        "demo:fjord:1",
+        "demo:fjord:2"
+      ],
+      "gold_rank": 2,
+      "recall": 1.0,
+      "status": "evidence_found",
+      "valid_citations": 2,
+      "relevant_citations": 1,
+      "answered_with_gold": true
+    },
+    {
+      "id": "Q08",
+      "answerable": false,
+      "retrieved": [],
+      "cited": [],
+      "gold_rank": null,
+      "recall": null,
+      "status": "insufficient_evidence",
+      "valid_citations": 0,
+      "relevant_citations": 0,
+      "answered_with_gold": false
+    },
+    {
+      "id": "Q09",
+      "answerable": false,
+      "retrieved": [],
+      "cited": [],
+      "gold_rank": null,
+      "recall": null,
+      "status": "insufficient_evidence",
+      "valid_citations": 0,
+      "relevant_citations": 0,
+      "answered_with_gold": false
+    },
+    {
+      "id": "Q10",
+      "answerable": false,
+      "retrieved": [],
+      "cited": [],
+      "gold_rank": null,
+      "recall": null,
+      "status": "insufficient_evidence",
+      "valid_citations": 0,
+      "relevant_citations": 0,
+      "answered_with_gold": false
+    }
+  ]
+}

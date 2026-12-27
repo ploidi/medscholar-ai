@@ -1,0 +1,12 @@
+[
+  {"id":"Q01","question":"Which scanning interval flagged duplicate barcodes?","expected":["demo:atlas:2"]},
+  {"id":"Q02","question":"Which simulation excluded unreadable labels?","expected":["demo:atlas:3"]},
+  {"id":"Q03","question":"What reduced the virtual dispatch backlog?","expected":["demo:beacon:2"]},
+  {"id":"Q04","question":"How many archive records did hourly snapshots restore?","expected":["demo:cedar:2"]},
+  {"id":"Q05","question":"What agreement did double annotation achieve before adjudication?","expected":["demo:delta:2"]},
+  {"id":"Q06","question":"How many records with missing timestamps did the strict filter exclude?","expected":["demo:ember:2"]},
+  {"id":"Q07","question":"What export size did CSV compression achieve?","expected":["demo:fjord:2"]},
+  {"id":"Q08","question":"How far is Jupiter from Europa?","expected":[]},
+  {"id":"Q09","question":"Which encryption protocol secured the radio transmitter?","expected":[]},
+  {"id":"Q10","question":"What was the financial cost of replacing the scanners?","expected":[]}
+]

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search, compare and inspect source passages in a scientific literature workspace.">
+  <title>MedScholar AI · Research workspace</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">M</span> MedScholar<span class="brand-ai">AI</span></a>
+    <span class="top-divider"></span><span class="workspace-title">Research workspace</span>
+    <span class="status-pill"><span aria-hidden="true"></span><span id="engine">Local workspace</span></span>
+  </header>
+  <main class="layout">
+    <aside class="library" aria-label="Source library">
+      <div class="library-heading"><h2>Source library</h2><span id="document-count"></span></div>
+      <p>Choose publications to scope your search or compare evidence side by side.</p>
+      <div class="tabs" aria-label="Source view">
+        <button type="button" id="library-tab" aria-pressed="true">Indexed sources</button>
+        <button type="button" id="pubmed-tab" aria-pressed="false" hidden>PubMed</button>
+      </div>
+      <div id="library-list"></div>
+      <section id="pubmed-panel" hidden aria-label="PubMed lookup">
+        <form id="pubmed-form">
+          <label for="pubmed-query">Topic, PMID or DOI</label>
+          <input id="pubmed-query" required maxlength="300" placeholder="e.g. 31452104">
+          <button class="primary" type="submit">Look up publication</button>
+        </form>
+        <div id="pubmed-results" aria-live="polite"></div>
+      </section>
+      <div class="library-foot">Literature research workspace<br><span>For research use only.</span></div>
+    </aside>
+    <section class="workbench">
+      <div class="hero">
+        <h1>Evidence workspace</h1>
+        <p>Ask a research question and trace each result back to its source passage.</p>
+      </div>
+      <form id="question-form" class="question">
+        <label for="query">Research question</label>
+        <textarea id="query" required maxlength="600" rows="2" placeholder="What would you like to investigate?"></textarea>
+        <div class="form-bottom">
+          <label class="compare"><input type="checkbox" id="compare"> Compare publications</label>
+          <button class="primary" type="submit">Find evidence <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <div class="examples" aria-label="Example questions">
+        <span>Try a question</span>
+        <button type="button" data-example="Which scanning interval flagged duplicate barcodes?">Barcode scanning</button>
+        <button type="button" data-example="How many archive records did hourly snapshots restore?">Archive restoration</button>
+        <button type="button" data-example="How far is Jupiter from Europa?">Out-of-scope question</button>
+      </div>
+      <section id="results" class="results" aria-live="polite">
+        <div class="empty">
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <h2>Find supporting passages</h2>
+          <p>Search the indexed library to see exact quotes, section labels and links to the source.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="passage-dialog" aria-labelledby="passage-title">
+    <div class="dialog-header"><strong>Source passage</strong><button type="button" id="close-passage" aria-label="Close source passage">×</button></div>
+    <div id="passage-content"><h2 id="passage-title">Loading source…</h2></div>
+  </dialog>
+</body>
+</html>

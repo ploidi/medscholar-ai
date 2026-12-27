@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!medscholar/
+!medscholar/*.py
+!medscholar/static/
+!medscholar/static/index.html
+!medscholar/static/app.css
+!medscholar/static/app.js
+!data/
+!data/corpus.json
+!data/questions.json

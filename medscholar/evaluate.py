@@ -77,6 +77,12 @@ def main():
         cases = json.loads(args.questions.read_text(encoding="utf-8"))
         report = evaluate(store, cases, embedder=model if args.hybrid else None,
                           selector=model.select if args.model_answer else None)
+        if args.hybrid or args.model_answer:
+            report["configuration"] = {
+                "embedding_model": model.embedding if args.hybrid else None,
+                "dense_threshold": model.threshold if args.hybrid else None,
+                "answer_model": model.generator if args.model_answer else None,
+            }
         print(json.dumps(report, indent=2))
     finally:
         store.close()

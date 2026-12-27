@@ -34,6 +34,20 @@ class ModelTests(unittest.TestCase):
                            selector=lambda *_: ["made-up-citation"])
             self.assertEqual(empty["status"], "insufficient_evidence")
 
+    def test_selector_schema_limits_ids_to_retrieved_candidates(self):
+        model = Ollama(generator="fixture")
+        candidates = [{"passage": {"id": "doc:1", "text": "Example passage."}}]
+
+        def request(route, payload):
+            self.assertEqual(route, "generate")
+            schema = payload["format"]["properties"]["ids"]
+            self.assertEqual(schema["items"]["enum"], ["doc:1"])
+            self.assertEqual(schema["maxItems"], 1)
+            return {"response": '{"ids":["doc:1"]}'}
+
+        model.request = request
+        self.assertEqual(model.select("What example is indexed?", candidates), ["doc:1"])
+
     def test_embedding_cache_reuses_passage_vectors(self):
         model = Ollama(embedding="fixture")
         calls = []

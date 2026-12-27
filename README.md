@@ -4,7 +4,7 @@ A local-first scientific literature workspace for retrieving evidence, comparing
 
 ![MedScholar AI workspace showing a research question and its cited passages](docs/workspace.png)
 
-[90-second walkthrough](docs/demo.mp4) · [Technical architecture](docs/architecture.md) · [Evaluation report](docs/evaluation.json) · [Learning and interview guide](docs/interview.md)
+[90-second walkthrough](docs/demo.mp4) · [Technical architecture](docs/architecture.md) · [Baseline report](docs/evaluation.json) · [Hybrid report](docs/evaluation-hybrid.json) · [Learning and interview guide](docs/interview.md)
 
 ## Run on macOS
 
@@ -53,13 +53,13 @@ Use `--rights cc-by`, `cc-by-sa`, `cc0`, or `author-permission` after verifying 
 
 ## Optional local model experiments
 
-Install Ollama locally and download models that fit your machine. Review their licenses before redistributing them. For example, use `nomic-embed-text` for embeddings and a local `qwen2.5:1.5b` for evidence selection. Disable Ollama cloud access using `OLLAMA_NO_CLOUD=1` on the server process, then configure the models for MedScholar AI.
+Install Ollama locally and download models that fit your machine. Review their licenses before redistributing them. The checked-in local experiment uses `all-minilm` for embeddings and `smollm2:135m-instruct-q4_K_M` for evidence selection. Disable Ollama cloud access using `OLLAMA_NO_CLOUD=1` on the server process, then configure the models for MedScholar AI.
 
 ```bash
-ollama pull nomic-embed-text
-ollama pull qwen2.5:1.5b
-export MEDSCHOLAR_EMBED_MODEL='nomic-embed-text'
-export MEDSCHOLAR_ANSWER_MODEL='qwen2.5:1.5b'
+ollama pull all-minilm
+ollama pull smollm2:135m-instruct-q4_K_M
+export MEDSCHOLAR_EMBED_MODEL='all-minilm'
+export MEDSCHOLAR_ANSWER_MODEL='smollm2:135m-instruct-q4_K_M'
 python3 -m medscholar serve
 python3 -m medscholar.evaluate --hybrid --model-answer
 ```
@@ -77,6 +77,6 @@ The image starts in synthetic-only demo mode as a non-root user. The GitHub Acti
 
 ## Evaluation and research scope
 
-The lexical baseline found a gold passage within the top three for **7/7** answerable questions and abstained for **3/3** unanswerable questions. All **13/13** returned citations resolved to their stored records, and **7/13** matched the exact gold passage IDs. Structural citation integrity verifies attribution and link resolution. Gold citation precision measures agreement with this fixture. Neither establishes claim-level scientific validity. See the [evaluation methodology](docs/architecture.md#evaluation).
+The lexical baseline found a gold passage within the top three for **7/7** answerable questions and abstained for **3/3** unanswerable questions. All **13/13** returned citations resolved to their stored records, and **7/13** matched the exact gold passage IDs. Structural citation integrity verifies attribution and link resolution. Gold citation precision measures agreement with this fixture. Scientific validity requires a separate claim-level review. On the same synthetic benchmark, hybrid retrieval increased MRR@3 from **0.929** to **1.000**. The model-assisted run produced the same citation metrics as the hybrid extractive run. See the [evaluation methodology](docs/architecture.md#evaluation).
 
-MedScholar AI supports literature research and source inspection. Its results are candidates for researcher review. It provides no clinical guidance or validated scientific conclusions.
+MedScholar AI is intended for literature research and source inspection. Researchers evaluate the candidate passages in the context of the original publication.

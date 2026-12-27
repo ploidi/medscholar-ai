@@ -4,7 +4,7 @@
 
 The project brief established local-first development, a zero paid-API budget, citation traceability, scientific caution and a public demo after security review. The blueprint supplied the six-text and ten-question benchmark, suggested Streamlit, and described a source-first workspace. The implementation uses a dependency-free HTML and WSGI application for the default setup. This preserves the offline workflow and provides direct source links plus a documented JSON API.
 
-The AI-assisted implementation drafted the first corpus and evaluation questions, created the application and documentation, and ran checks. The project owner supplied the scope, budget and release conditions. The checked-in evaluation covers the lexical and extractive baseline. Optional model quality and scientific validation require separately recorded experiments.
+The AI-assisted implementation drafted the first corpus and evaluation questions, created the application and documentation, and ran checks. The project owner supplied the scope, budget and release conditions. The checked-in experiments cover lexical retrieval, local hybrid retrieval, and local model-assisted selection on the same synthetic corpus. Scientific validation requires separately annotated studies and independent claim-level review.
 
 ## Public demo checklist
 

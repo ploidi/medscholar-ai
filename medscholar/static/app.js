@@ -136,8 +136,9 @@ async function openPassage(id) {
       }
     });
     links.append(copy);
-    target.append(element("div", "locator", locator(passage)), element("blockquote", "", passage.text),
-      element("p", "", "Rights: " + doc.rights), links);
+    target.append(element("div", "locator", locator(passage)), element("blockquote", "", passage.text));
+    if (doc.attribution) target.append(element("p", "", "Authors / credit: " + doc.attribution));
+    target.append(element("p", "", "Rights: " + doc.rights), links);
   } catch (error) {
     if (request !== passageRequest) return;
     heading.textContent = "Source unavailable";

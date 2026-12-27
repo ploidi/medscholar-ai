@@ -159,7 +159,7 @@ class NCBI:
             store, title=clean(meta.find("./title-group/article-title")) or pmcid,
             url=f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/", rights=rights,
             kind="pmc", sections=sections, doi=normalize_doi(identifiers.get("doi", "")),
-            pmid=identifiers.get("pmid"),
+            pmid=identifiers.get("pmid"), attribution=article_authors(meta),
         )
 
 
@@ -189,3 +189,18 @@ def article_license(meta):
     if len(licenses) != 1:
         raise ValueError("The record lacks a supported machine-readable redistribution license.")
     return licenses.pop()
+
+
+def article_authors(meta):
+    names = []
+    for contributor in meta.findall("./contrib-group/contrib[@contrib-type='author']"):
+        collective = clean(contributor.find("./collab"))
+        name = contributor.find("./name")
+        if name is None:
+            name = contributor.find("./name-alternatives/name")
+        given = clean(name.find("./given-names")) if name is not None else ""
+        surname = clean(name.find("./surname")) if name is not None else ""
+        credit = collective or " ".join(filter(None, (given, surname)))
+        if credit:
+            names.append(credit)
+    return ", ".join(names) or None

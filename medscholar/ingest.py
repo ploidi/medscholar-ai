@@ -59,14 +59,14 @@ def chunk(text, size=160, overlap=24):
         start += size - overlap
 
 
-def save_full_text(store, *, title, url, rights, kind, sections, doi=None, pmid=None):
+def save_full_text(store, *, title, url, rights, kind, sections, doi=None, pmid=None, attribution=None):
     url = source_url(url)
     sections = [(section, " ".join(text.split()), page) for section, text, page in sections if text.strip()]
     if not sections:
         raise ValueError("No extractable text was found. Scanned PDFs require OCR before import.")
     identity = repr((url, kind, rights, doi, pmid, sections)).encode()
     doc_id = kind + ":" + sha256(identity).hexdigest()[:32]
-    doc = Document(doc_id, title, url, rights, kind, doi, pmid)
+    doc = Document(doc_id, title, url, rights, kind, doi, pmid, attribution)
     entries = ((section, passage, page) for section, text, page in sections for passage in chunk(text))
     store.replace(doc, [Passage(f"{doc_id}:{i}", doc_id, i, section, text, page)
                         for i, (section, text, page) in enumerate(entries, 1)])
@@ -98,7 +98,7 @@ def pdf_pages(path):
         raise ValueError("PDF extraction failed.") from exc
 
 
-def import_file(store, path, *, title, url, rights, doi=None, pmid=None):
+def import_file(store, path, *, title, url, rights, doi=None, pmid=None, attribution=None):
     path = Path(path)
     if rights not in (*LICENSES, "author-permission"):
         raise ValueError("Confirm a supported license or explicit author permission.")
@@ -118,4 +118,5 @@ def import_file(store, path, *, title, url, rights, doi=None, pmid=None):
     else:
         raise ValueError("Choose a text, Markdown or PDF file.")
     return save_full_text(store, title=title, url=url, rights=LICENSES.get(rights, rights),
-                          kind=suffix[1:], sections=sections, doi=normalize_doi(doi) if doi else None, pmid=pmid)
+                          kind=suffix[1:], sections=sections, doi=normalize_doi(doi) if doi else None,
+                          pmid=pmid, attribution=attribution)

@@ -5,7 +5,7 @@ import sqlite3
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS document (
     id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL,
-    rights TEXT NOT NULL, kind TEXT NOT NULL, doi TEXT, pmid TEXT
+    rights TEXT NOT NULL, kind TEXT NOT NULL, doi TEXT, pmid TEXT, attribution TEXT
 );
 CREATE TABLE IF NOT EXISTS passage (
     id TEXT PRIMARY KEY, doc_id TEXT NOT NULL REFERENCES document(id) ON DELETE CASCADE,
@@ -33,6 +33,7 @@ class Document:
     kind: str
     doi: str | None = None
     pmid: str | None = None
+    attribution: str | None = None
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,14 @@ class Store:
         self.db.execute("PRAGMA foreign_keys=ON")
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript(SCHEMA)
+        if not self._has_attribution():
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
+                if not self._has_attribution():
+                    self.db.execute("ALTER TABLE document ADD COLUMN attribution TEXT")
+
+    def _has_attribution(self):
+        return any(column["name"] == "attribution" for column in self.db.execute("PRAGMA table_info(document)"))
 
     def close(self):
         self.db.close()
@@ -62,13 +71,15 @@ class Store:
             raise ValueError("Passages must belong to the imported document.")
         with self.db:
             self.db.execute(
-                "INSERT OR IGNORE INTO document VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (doc.id, doc.title, doc.url, doc.rights, doc.kind, doc.doi, doc.pmid),
+                """INSERT OR IGNORE INTO document (id, title, url, rights, kind, doi, pmid, attribution)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                (doc.id, doc.title, doc.url, doc.rights, doc.kind, doc.doi, doc.pmid, doc.attribution),
             )
             self.db.execute("DELETE FROM passage WHERE doc_id = ?", (doc.id,))
             self.db.execute(
-                "UPDATE document SET title=?, url=?, rights=?, kind=?, doi=?, pmid=? WHERE id=?",
-                (doc.title, doc.url, doc.rights, doc.kind, doc.doi, doc.pmid, doc.id),
+                """UPDATE document SET title=?, url=?, rights=?, kind=?, doi=?, pmid=?, attribution=?
+                   WHERE id=?""",
+                (doc.title, doc.url, doc.rights, doc.kind, doc.doi, doc.pmid, doc.attribution, doc.id),
             )
             self.db.executemany(
                 "INSERT INTO passage VALUES (?, ?, ?, ?, ?, ?)",

@@ -19,6 +19,8 @@ PMC = b"""
 <article-id pub-id-type="pmc">12345</article-id>
 <article-id pub-id-type="pmid">12345</article-id>
 <title-group><article-title>Fixture report</article-title></title-group>
+<contrib-group><contrib contrib-type="author"><name><surname>Example</surname>
+<given-names>Rae</given-names></name></contrib></contrib-group>
 <permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions>
 </article-meta></front><body><sec><title>Methods</title><p>We simulated twenty archive records.</p>
 <sec><title>Results</title><p>All simulated records were restored.</p></sec>
@@ -56,6 +58,7 @@ class IngestionTests(unittest.TestCase):
         passages = self.store.passages([doc.id])
         self.assertEqual([p.section for p in passages], ["Methods", "Results"])
         self.assertEqual(doc.rights, "https://creativecommons.org/licenses/by/4.0/")
+        self.assertEqual(doc.attribution, "Rae Example")
         self.assertEqual(client.import_pmc(self.store, "PMC12345").id, doc.id)
         restricted = NCBI(fetch=lambda *_: PMC.replace(b"/by/4.0", b"/by-nc/4.0"))
         with self.assertRaisesRegex(ValueError, "redistribution license"):

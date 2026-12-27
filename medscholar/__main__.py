@@ -46,6 +46,7 @@ def main():
     ingest.add_argument("--rights", required=True, choices=[*LICENSES, "author-permission"])
     ingest.add_argument("--doi")
     ingest.add_argument("--pmid")
+    ingest.add_argument("--attribution", help="Author or publisher credit required by the source license.")
     args = parser.parse_args()
 
     if args.action == "serve" and args.public_demo:
@@ -59,7 +60,7 @@ def main():
     try:
         with closing(Store(args.db)) as store:
             doc = import_file(store, args.path, title=args.title, url=args.source, rights=args.rights,
-                              doi=args.doi, pmid=args.pmid)
+                              doi=args.doi, pmid=args.pmid, attribution=args.attribution)
             print(f"Indexed {doc.title} ({doc.id})")
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

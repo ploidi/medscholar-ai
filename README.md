@@ -32,7 +32,7 @@ export NCBI_EMAIL='your-contact@example.org'
 python3 -m medscholar serve
 ```
 
-The **PubMed** tab accepts topics, PMID values, and DOI values or resolver links. DOI lookup queries PubMed and verifies the returned identifier. A DOI without a PubMed record will yield zero results. PubMed discovery returns bibliographic metadata. A linked PMCID can be checked through PMC OAI-PMH. The importer accepts article-level machine-readable CC BY, CC BY-SA and CC0 licenses and records the source URL and license alongside its text. Read the source license and any third-party credits before redistributing excerpts.
+The **PubMed** tab accepts topics, PMID values, and DOI values or resolver links. DOI lookup queries PubMed and verifies the returned identifier. A DOI without a PubMed record will yield zero results. PubMed discovery returns bibliographic metadata. A linked PMCID can be checked through PMC OAI-PMH. The importer accepts article-level machine-readable CC BY, CC BY-SA and CC0 licenses and records the source URL, author credit when available, and license alongside its text. Read the source license and any third-party credits before redistributing excerpts.
 
 - [NCBI E-utilities usage guidelines](https://www.ncbi.nlm.nih.gov/books/NBK25497/)
 - [PMC OAI-PMH documentation](https://pmc.ncbi.nlm.nih.gov/tools/oai/)
@@ -49,7 +49,7 @@ python3 -m venv .venv
   --title 'Publication title' --source 'https://doi.org/10.0000/example' --rights cc-by
 ```
 
-Use `--rights cc-by`, `cc-by-sa`, `cc0`, or `author-permission` after verifying your permission. The file importer records your attestation. Keep a copy of the license or permission separately. Optional `--doi` and `--pmid` retain additional identifiers. PDF passages carry a one-based page location. Scanned material needs OCR before ingestion. The extractor normalizes whitespace, splits long text with overlap, and does not recover tables and figures as structured data.
+Use `--rights cc-by`, `cc-by-sa`, `cc0`, or `author-permission` after verifying your permission. The file importer records your attestation. Keep a copy of the license or permission separately. Use `--attribution` for the author or publisher credit. Optional `--doi` and `--pmid` retain additional identifiers. PDF passages carry a one-based page location. Scanned material needs OCR before ingestion. The extractor normalizes whitespace, splits long text with overlap, and does not recover tables and figures as structured data.
 
 ## Optional local model experiments
 

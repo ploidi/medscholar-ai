@@ -4,7 +4,9 @@ A local-first scientific literature workspace for retrieving evidence, comparing
 
 ![MedScholar AI workspace showing a research question and its cited passages](docs/workspace.png)
 
-[90-second walkthrough](docs/demo.mp4) · [Technical architecture](docs/architecture.md) · [Baseline report](docs/evaluation.json) · [Hybrid report](docs/evaluation-hybrid.json) · [Learning and interview guide](docs/interview.md)
+[Live synthetic demo](https://ploidi.github.io/medscholar-ai/) · [90-second walkthrough](docs/demo.mp4) · [Technical architecture](docs/architecture.md) · [Baseline report](docs/evaluation.json) · [Hybrid report](docs/evaluation-hybrid.json) · [Learning and interview guide](docs/interview.md)
+
+The hosted demo uses the same source-inspection interface and a browser search index exported from the synthetic corpus. It runs on GitHub Pages and sends research questions to no backend. Use the local workspace for PubMed, ingestion, SQLite retrieval, and Ollama experiments.
 
 ## Run on macOS
 

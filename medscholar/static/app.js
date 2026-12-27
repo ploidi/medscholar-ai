@@ -30,6 +30,7 @@ function notice(target, message) {
 }
 
 async function api(path, data) {
+  if (globalThis.medScholarDemoRequest) return globalThis.medScholarDemoRequest(path, data);
   const options = data === undefined ? {} : {
     method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data),
   };
@@ -48,7 +49,8 @@ async function loadLibrary() {
   const payload = await api("/api/documents");
   documents.clear();
   library.replaceChildren();
-  byId("engine").textContent = payload.retrieval === "hybrid" ? "Local hybrid retrieval" : "Local lexical retrieval";
+  const engines = {hybrid: "Local hybrid retrieval", lexical: "Local lexical retrieval", static: "Public synthetic demo"};
+  byId("engine").textContent = engines[payload.retrieval] || "Research workspace";
   byId("pubmed-tab").hidden = !payload.pubmed_enabled;
   byId("document-count").textContent = payload.documents.length;
   for (const doc of payload.documents) {

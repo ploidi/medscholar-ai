@@ -14,8 +14,16 @@ The AI-assisted implementation drafted the first corpus and evaluation questions
 - [x] Verify safe string rendering, origin checks, local host checks, rights rejection and invalid passage links.
 - [x] Verify the source inspection, comparison, abstention and mobile layout in a real browser.
 - [ ] Verify the Docker build and GitHub Actions on the published repository.
-- [ ] Approve repository visibility and confirm ownership and licensing terms for the code.
-- [ ] Deploy only the synthetic demo, behind a reviewed HTTP server or gateway with request limits and TLS.
+- [ ] Deploy only the generated synthetic demo to GitHub Pages over HTTPS.
 - [ ] Run external smoke checks and attach the public commit, CI run and demo URLs.
 
 The code includes local HTTP and container entry points. The release should expose only the synthetic demo. Keep source documents, contact email, credentials and databases outside the build context and repository.
+
+
+## Release procedure
+
+The public repository runs standard Ubuntu GitHub-hosted jobs for Python 3.11 and 3.13, a non-root Docker smoke test, and verification of the allowlisted Pages artifact. The container job blocks on fixable high or critical vulnerabilities and high-severity secrets detected by Trivy. The repository history is checked with Gitleaks before its initial publication. No service credentials are needed by the published demo.
+
+GitHub Pages serves a generated artifact containing the HTML, styles, interface, demo adapter, and original synthetic data. The app searches the exported FTS5 postings in the browser. Its normalization and ranking can differ from the local SQLite workspace on new queries. The published bundle contains no local database, PubMed integration, model service, ingestion routes, or source-file uploads.
+
+A manual run of **Verify and publish demo** with **publish** enabled verifies the same commit before deploying. The deployment job depends on the Python, Docker, image scan and static demo checks. The workflow requires GitHub Actions as the repository's Pages publishing source.

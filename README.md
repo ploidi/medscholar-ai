@@ -1,5 +1,7 @@
 # MedScholar AI
 
+[![Verification](https://github.com/ploidi/medscholar-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ploidi/medscholar-ai/actions/workflows/ci.yml)
+
 A local-first scientific literature workspace for retrieving evidence, comparing publications, and opening the exact source passage behind a result. The default setup uses SQLite FTS5 and an extractive answer stage. It runs offline on six original synthetic records with a ten-question benchmark.
 
 ![MedScholar AI workspace showing a research question and its cited passages](docs/workspace.png)
